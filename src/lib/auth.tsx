@@ -62,7 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     profile,
     async signUp(email, password, name) {
-      const { error } = await supabase.auth.signUp({ email, password, options: { data: { name } } });
+      const { error } = await supabase.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: backTo() } });
       return error ? friendly(error.message) : null;
     },
     async signIn(email, password) {
@@ -73,7 +73,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await supabase.auth.signOut();
     },
     async resetPassword(email) {
-      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: backTo() });
       return error ? friendly(error.message) : null;
     },
     async saveProfile(p) {
@@ -93,4 +93,9 @@ export function useAuth(): Auth {
   const v = useContext(Ctx);
   if (!v) throw new Error('useAuth must be used inside AuthProvider');
   return v;
+}
+
+/** Where email links (confirm, reset) send people back to: the site they signed up on. */
+function backTo(): string | undefined {
+  return typeof window !== 'undefined' && window.location ? `${window.location.origin}/account` : undefined;
 }
