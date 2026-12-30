@@ -1,6 +1,7 @@
 import { Tabs } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { AuthProvider } from '../lib/auth';
 import { useTheme } from '../lib/theme';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -9,7 +10,7 @@ const icon = (name: IconName) => ({ color, size }: { color: unknown; size: numbe
 export default function Layout() {
   const t = useTheme();
   return (
-    <>
+    <AuthProvider>
       <StatusBar style="light" />
       <Tabs
         screenOptions={{
@@ -26,6 +27,6 @@ export default function Layout() {
         <Tabs.Screen name="sermon" options={{ title: 'Sermon builder', tabBarIcon: icon('sparkles-outline') }} />
         <Tabs.Screen name="account" options={{ title: 'Account', tabBarIcon: icon('person-circle-outline') }} />
       </Tabs>
-    </>
+    </AuthProvider>
   );
 }

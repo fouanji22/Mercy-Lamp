@@ -1,5 +1,5 @@
-import Constants from 'expo-constants';
 import { Platform } from 'react-native';
+import { BIBLE_BASE_URL } from './config';
 import { readCached, writeCached } from './storage';
 
 export const BOOKS = ["Genesis","Exodus","Leviticus","Numbers","Deuteronomy","Joshua","Judges","Ruth","1 Samuel","2 Samuel","1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra","Nehemiah","Esther","Job","Psalms","Proverbs","Ecclesiastes","Song of Solomon","Isaiah","Jeremiah","Lamentations","Ezekiel","Daniel","Hosea","Joel","Amos","Obadiah","Jonah","Micah","Nahum","Habakkuk","Zephaniah","Haggai","Zechariah","Malachi","Matthew","Mark","Luke","John","Acts","Romans","1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians","Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy","Titus","Philemon","Hebrews","James","1 Peter","2 Peter","1 John","2 John","3 John","Jude","Revelation"];
@@ -21,8 +21,7 @@ export const VERSIONS: Version[] = [
 /** A book is an array of chapters; a chapter is an array of verse strings. */
 export type Book = string[][];
 
-const BASE: string =
-  Platform.OS === 'web' ? '' : ((Constants.expoConfig?.extra?.bibleBaseUrl as string) || '');
+const BASE: string = Platform.OS === 'web' ? '' : BIBLE_BASE_URL;
 
 const memory = new Map<string, Book>();
 const key = (ver: string, b: number) => `${ver}/${b}`;

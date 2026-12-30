@@ -21,8 +21,13 @@ npm run export:web      # static website in dist/
 
 ## Bible text on phones
 
-Phones fetch Bible books from the website, then keep them offline. Set `expo.extra.bibleBaseUrl`
-in `app.json` to the live website address (for example `https://mercylamp.org`) before building for the stores.
+Phones fetch Bible books from the website, then keep them offline. Set `BIBLE_BASE_URL` in
+`src/lib/config.ts` (or `EXPO_PUBLIC_BIBLE_BASE_URL`) to the live website address (for example `https://mercylamp.org`) before building for the stores.
+
+## Accounts (Supabase)
+
+Run `supabase/migrations/*.sql` in the Supabase SQL Editor. Public project settings live in `src/lib/config.ts`.
+Secrets (service_role key, Claude API key) never go in the app: they live in Supabase Edge Function secrets.
 
 ## Status
 

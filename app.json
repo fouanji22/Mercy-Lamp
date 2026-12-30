@@ -28,9 +28,6 @@
     "plugins": [
       "expo-router"
     ],
-    "scheme": "mercylamp",
-    "extra": {
-      "bibleBaseUrl": ""
-    }
+    "scheme": "mercylamp"
   }
 }
