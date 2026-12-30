@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { PickerSheet } from '../components/PickerSheet';
-import { useAuth } from '../lib/auth';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useAuth, type Provider } from '../lib/auth';
 import { VERSIONS } from '../lib/bible';
 import { serif, useTheme } from '../lib/theme';
 
@@ -54,6 +55,7 @@ function SignInForm() {
       <Text style={[s.p, { color: t.mute }]}>
         Save sermons, highlights and notes, and pick up where you left off on any device.
       </Text>
+      {mode !== 'reset' && auth.providers.length ? <OutsideSignIn /> : null}
       {mode === 'signup' ? <Field label="Your name" value={name} onChange={setName} autoComplete="name" /> : null}
       <Field label="Email" value={email} onChange={setEmail} autoComplete="email" keyboard="email-address" />
       {mode !== 'reset' ? (
@@ -69,6 +71,42 @@ function SignInForm() {
         {mode !== 'signin' ? <Link text="I already have an account" onPress={() => setMode('signin')} /> : null}
         {mode !== 'signup' ? <Link text="Create an account" onPress={() => setMode('signup')} /> : null}
         {mode === 'signin' ? <Link text="Forgot password?" onPress={() => setMode('reset')} /> : null}
+      </View>
+    </View>
+  );
+}
+
+function OutsideSignIn() {
+  const t = useTheme();
+  const auth = useAuth();
+  const [busy, setBusy] = useState<Provider | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const go = async (p: Provider) => {
+    setErr(null);
+    setBusy(p);
+    const e = await auth.signInWith(p);
+    setBusy(null);
+    if (e) setErr(e);
+  };
+  return (
+    <View style={{ gap: 10 }}>
+      {auth.providers.includes('apple') ? (
+        <Pressable onPress={() => go('apple')} disabled={!!busy} style={[s.oauth, { backgroundColor: '#000', borderColor: '#000' }]} accessibilityRole="button">
+          <Ionicons name="logo-apple" size={20} color="#fff" />
+          <Text style={[s.oauthText, { color: '#fff' }]}>{busy === 'apple' ? 'Opening Apple…' : 'Continue with Apple'}</Text>
+        </Pressable>
+      ) : null}
+      {auth.providers.includes('google') ? (
+        <Pressable onPress={() => go('google')} disabled={!!busy} style={[s.oauth, { backgroundColor: '#fff', borderColor: '#dadce0' }]} accessibilityRole="button">
+          <Ionicons name="logo-google" size={18} color="#4285F4" />
+          <Text style={[s.oauthText, { color: '#1f1f1f' }]}>{busy === 'google' ? 'Opening Google…' : 'Continue with Google'}</Text>
+        </Pressable>
+      ) : null}
+      {err ? <Text style={[s.p, { color: '#c0254a' }]}>{err}</Text> : null}
+      <View style={s.orRow}>
+        <View style={[s.orLine, { backgroundColor: t.line }]} />
+        <Text style={{ color: t.mute }}>or use email</Text>
+        <View style={[s.orLine, { backgroundColor: t.line }]} />
       </View>
     </View>
   );
@@ -179,6 +217,10 @@ function Link({ text, onPress }: { text: string; onPress: () => void }) {
 }
 
 const s = StyleSheet.create({
+  oauth: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 48, borderRadius: 12, borderWidth: 1 },
+  oauthText: { fontSize: 16, fontWeight: '600' },
+  orRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 4 },
+  orLine: { flex: 1, height: 1 },
   page: { padding: 20, paddingBottom: 60, maxWidth: 520, width: '100%', alignSelf: 'center' },
   form: { gap: 14 },
   h1: { fontFamily: serif, fontSize: 32, fontWeight: '700' },
