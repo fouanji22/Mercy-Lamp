@@ -1,0 +1,367 @@
+# One line per day, Jan 1 to Dec 31 (Feb 29 included). Format: Title | Reference
+In the Beginning | Genesis 1:1-13
+Very Good | Genesis 1:24-31
+Made from Dust, Breathed into Life | Genesis 2:4-9
+Not Good to Be Alone | Genesis 2:18-25
+Where Are You? | Genesis 3:1-10
+The First Promise | Genesis 3:11-21
+My Brother's Keeper | Genesis 4:1-12
+Noah Walked with God | Genesis 6:9-22
+The Rainbow Promise | Genesis 9:8-17
+The Tower and the Scattering | Genesis 11:1-9
+The Call to Go | Genesis 12:1-9
+Count the Stars | Genesis 15:1-6
+The God Who Sees | Genesis 16:7-14
+Is Anything Too Hard for the Lord? | Genesis 18:1-14
+The Lord Will Provide | Genesis 22:1-14
+A Prayer for Guidance | Genesis 24:10-21
+Wrestling Until Morning | Genesis 32:22-31
+Reconciled Brothers | Genesis 33:1-11
+Joseph the Dreamer | Genesis 37:3-11
+Sold into Egypt | Genesis 37:18-28
+Faithful When No One Sees | Genesis 39:1-6
+Running from Temptation | Genesis 39:7-12
+Forgotten in Prison | Genesis 40:8-15
+From Prison to Palace | Genesis 41:37-44
+I Am Joseph | Genesis 45:1-8
+You Meant It for Evil | Genesis 50:15-21
+God Will Surely Visit You | Genesis 50:22-26
+Hard Times Under a New King | Exodus 1:8-14
+A Basket on the River | Exodus 2:1-10
+The Burning Bush | Exodus 3:1-10
+I Am Who I Am | Exodus 3:11-15
+Who Made Man's Mouth? | Exodus 4:10-17
+The Blood on the Doorposts | Exodus 12:21-28
+Stand Still and See | Exodus 14:10-18
+Through the Sea | Exodus 14:21-31
+Bread from Heaven | Exodus 16:11-21
+Holding Up Tired Hands | Exodus 17:8-13
+The Ten Commandments | Exodus 20:1-17
+The Golden Calf | Exodus 32:1-8
+Show Me Your Glory | Exodus 33:12-23
+Slow to Anger | Exodus 34:4-9
+The Priestly Blessing | Numbers 6:22-27
+Giants in the Land | Numbers 13:25-33
+The Bronze Serpent | Numbers 21:4-9
+Hear, O Israel | Deuteronomy 6:4-9
+Remember the Wilderness | Deuteronomy 8:1-10
+Choose Life | Deuteronomy 30:15-20
+Be Strong and of Good Courage | Deuteronomy 31:1-8
+Moses Sees the Land | Deuteronomy 34:1-8
+Be Strong and Very Courageous | Joshua 1:1-9
+Rahab's Scarlet Cord | Joshua 2:8-21
+Stones of Remembrance | Joshua 4:1-9
+The Walls Fall Down | Joshua 6:1-5
+As for Me and My House | Joshua 24:14-18
+A Generation That Forgot | Judges 2:7-13
+Deborah Rises Up | Judges 4:4-10
+Mighty Man of Valour | Judges 6:11-16
+Too Many Soldiers | Judges 7:2-8
+Where You Go, I Will Go | Ruth 1:11-18
+Under His Wings | Ruth 2:8-13
+The Redeemer | Ruth 4:9-17
+Hannah's Prayer | 1 Samuel 1:9-18
+For This Child I Prayed | 1 Samuel 1:21-28
+Speak, Lord | 1 Samuel 3:1-10
+Hitherto the Lord Has Helped Us | 1 Samuel 7:7-12
+To Obey Is Better | 1 Samuel 15:17-23
+The Lord Looks on the Heart | 1 Samuel 16:1-13
+David and Goliath | 1 Samuel 17:32-37
+In the Name of the Lord | 1 Samuel 17:41-50
+A Covenant of Friendship | 1 Samuel 18:1-4
+Sparing Saul | 1 Samuel 24:1-12
+Strength in the Lord | 1 Samuel 30:1-8
+Who Am I, O Lord? | 2 Samuel 7:18-29
+Kindness to Mephibosheth | 2 Samuel 9:1-13
+You Are the Man | 2 Samuel 12:1-13
+A Wise and Understanding Heart | 1 Kings 3:5-14
+A House for God | 1 Kings 8:22-30
+Fed by Ravens | 1 Kings 17:1-7
+The Jar That Never Ran Out | 1 Kings 17:8-16
+How Long Will You Waver? | 1 Kings 18:20-24
+The Fire Falls | 1 Kings 18:30-39
+A Still Small Voice | 1 Kings 19:9-13
+A Double Portion | 2 Kings 2:9-14
+The Widow's Oil | 2 Kings 4:1-7
+Go Wash in the Jordan | 2 Kings 5:9-14
+Open His Eyes | 2 Kings 6:15-17
+Spread Out Before the Lord | 2 Kings 19:14-19
+If My People Will Pray | 2 Chronicles 7:11-14
+The Battle Is Not Yours | 2 Chronicles 20:12-17
+Weeping and Shouting | Ezra 3:10-13
+A Heart Set on God's Word | Ezra 7:8-10
+Broken Walls, Praying Heart | Nehemiah 1:3-11
+Let Us Rise Up and Build | Nehemiah 2:17-20
+The Joy of the Lord | Nehemiah 8:5-10
+For Such a Time as This | Esther 4:10-16
+The Lord Gave and Has Taken | Job 1:13-22
+Shall We Not Accept Trouble? | Job 2:7-10
+Friends Who Sit in Silence | Job 2:11-13
+I Know My Redeemer Lives | Job 19:23-27
+Where Were You? | Job 38:1-11
+Things Too Wonderful for Me | Job 42:1-6
+Like a Tree by the Water | Psalms 1:1-6
+How Majestic Is Your Name | Psalms 8:1-9
+The Heavens Declare | Psalms 19:1-14
+My God, Why? | Psalms 22:1-11
+The Lord Is My Shepherd | Psalms 23:1-6
+The King of Glory | Psalms 24:1-10
+Show Me Your Ways | Psalms 25:1-10
+Whom Shall I Fear? | Psalms 27:1-6
+Wait for the Lord | Psalms 27:7-14
+Joy Comes in the Morning | Psalms 30:1-12
+The Joy of Being Forgiven | Psalms 32:1-11
+Taste and See | Psalms 34:1-10
+Delight in the Lord | Psalms 37:1-11
+New Song | Psalms 40:1-5
+As the Deer Pants | Psalms 42:1-11
+Be Still and Know | Psalms 46:1-11
+A Clean Heart | Psalms 51:1-12
+When I Am Afraid | Psalms 56:1-13
+My Soul Thirsts | Psalms 63:1-8
+Teach Us to Number Our Days | Psalms 90:1-17
+Under the Shadow of the Almighty | Psalms 91:1-16
+Come, Let Us Worship | Psalms 95:1-7
+Enter His Gates | Psalms 100:1-5
+Bless the Lord, O My Soul | Psalms 103:1-14
+Give Thanks, He Is Good | Psalms 107:23-32
+A Lamp to My Feet | Psalms 119:97-112
+My Help Comes from the Lord | Psalms 121:1-8
+How Good and Pleasant | Psalms 133:1-3
+Search Me, O God | Psalms 139:1-12
+Fearfully and Wonderfully Made | Psalms 139:13-24
+Let Everything Praise | Psalms 150:1-6
+Trust in the Lord | Proverbs 3:1-12
+Guard Your Heart | Proverbs 4:20-27
+The Tongue of the Wise | Proverbs 15:1-7
+Plans and Purposes | Proverbs 16:1-9
+A Friend Who Sticks Closer | Proverbs 18:10-24
+A Woman of Strength | Proverbs 31:10-31
+A Time for Everything | Ecclesiastes 3:1-11
+Two Are Better Than One | Ecclesiastes 4:9-12
+Remember Your Creator | Ecclesiastes 12:1-7
+Come, Let Us Reason | Isaiah 1:16-20
+Here Am I, Send Me | Isaiah 6:1-8
+Unto Us a Child Is Born | Isaiah 9:2-7
+Perfect Peace | Isaiah 26:1-4
+Comfort My People | Isaiah 40:1-11
+Wings Like Eagles | Isaiah 40:25-31
+Fear Not, I Am with You | Isaiah 41:8-13
+When You Pass Through the Waters | Isaiah 43:1-7
+A New Thing | Isaiah 43:16-21
+Despised and Rejected | Isaiah 53:1-6
+Like a Lamb | Isaiah 53:7-12
+Come to the Waters | Isaiah 55:1-7
+My Ways Are Higher | Isaiah 55:8-13
+Good News to the Poor | Isaiah 61:1-3
+Before I Formed You | Jeremiah 1:4-10
+Blessed Is the One Who Trusts | Jeremiah 17:5-8
+The Potter's House | Jeremiah 18:1-6
+Plans to Give You Hope | Jeremiah 29:10-14
+A New Covenant | Jeremiah 31:31-34
+Nothing Too Hard for You | Jeremiah 32:16-27
+New Every Morning | Lamentations 3:19-26
+A New Heart | Ezekiel 36:24-28
+Can These Bones Live? | Ezekiel 37:1-10
+Daniel Purposed in His Heart | Daniel 1:8-16
+Even If He Does Not | Daniel 3:13-18
+The Fourth Man in the Fire | Daniel 3:19-27
+Prayer as Usual | Daniel 6:6-10
+Shut the Lions' Mouths | Daniel 6:16-23
+I Will Pour Out My Spirit | Joel 2:25-29
+Let Justice Roll | Amos 5:21-24
+Running from God | Jonah 1:1-10
+Prayer from the Fish | Jonah 2:1-10
+A Second Chance | Jonah 3:1-10
+What the Lord Requires | Micah 6:6-8
+Who Is a God Like You? | Micah 7:18-20
+Yet I Will Rejoice | Habakkuk 3:17-19
+He Rejoices over You | Zephaniah 3:14-17
+Not by Might | Zechariah 4:6-10
+Your King Comes | Zechariah 9:9-10
+The Sun of Righteousness | Malachi 4:1-6
+Wise Men Seek Him | Matthew 2:1-12
+Prepare the Way | Matthew 3:1-12
+This Is My Beloved Son | Matthew 3:13-17
+Tempted in the Wilderness | Matthew 4:1-11
+Follow Me | Matthew 4:18-22
+The Blessed | Matthew 5:1-12
+Salt and Light | Matthew 5:13-16
+Love Your Enemies | Matthew 5:43-48
+How to Pray | Matthew 6:5-15
+Treasures in Heaven | Matthew 6:19-24
+Do Not Worry | Matthew 6:25-34
+Ask, Seek, Knock | Matthew 7:7-12
+Built on the Rock | Matthew 7:24-29
+Come to Me, All Who Are Weary | Matthew 11:25-30
+The Sower | Matthew 13:1-9
+Walking on Water | Matthew 14:22-33
+Who Do You Say I Am? | Matthew 16:13-20
+Seventy Times Seven | Matthew 18:21-35
+The Greatest Commandment | Matthew 22:34-40
+Faithful with a Little | Matthew 25:14-30
+The Least of These | Matthew 25:31-40
+Go and Make Disciples | Matthew 28:16-20
+Through the Roof | Mark 2:1-12
+Peace, Be Still | Mark 4:35-41
+Who Touched Me? | Mark 5:25-34
+Only Believe | Mark 5:35-43
+Help My Unbelief | Mark 9:17-27
+Not to Be Served | Mark 10:42-45
+What Do You Want Me to Do? | Mark 10:46-52
+The Widow's Offering | Mark 12:41-44
+Let It Be to Me | Luke 1:26-38
+My Soul Magnifies the Lord | Luke 1:46-55
+The Sunrise from on High | Luke 1:67-79
+Good News of Great Joy | Luke 2:8-20
+My Eyes Have Seen | Luke 2:25-35
+My Father's House | Luke 2:41-52
+The Spirit of the Lord Is on Me | Luke 4:16-21
+Launch Out into the Deep | Luke 5:1-11
+Forgiven Much | Luke 7:36-50
+Who Is My Neighbour? | Luke 10:25-37
+Martha and Mary | Luke 10:38-42
+Teach Us to Pray | Luke 11:1-13
+The Rich Fool | Luke 12:13-21
+The Lost Sheep | Luke 15:1-7
+The Prodigal Son | Luke 15:11-24
+The Older Brother | Luke 15:25-32
+The One Who Came Back | Luke 17:11-19
+Keep on Praying | Luke 18:1-8
+Have Mercy on Me, a Sinner | Luke 18:9-14
+Zacchaeus | Luke 19:1-10
+The Lord's Supper | Luke 22:14-20
+Not My Will | Luke 22:39-46
+Peter's Denial | Luke 22:54-62
+Father, Forgive Them | Luke 23:32-43
+Into Your Hands | Luke 23:44-49
+He Is Not Here | Luke 24:1-12
+The Road to Emmaus | Luke 24:13-27
+Hearts Burning Within | Luke 24:28-35
+The Word Became Flesh | John 1:1-14
+Behold the Lamb | John 1:29-34
+Come and See | John 1:35-46
+Water into Wine | John 2:1-11
+You Must Be Born Again | John 3:1-8
+For God So Loved the World | John 3:16-21
+Living Water | John 4:7-15
+Worship in Spirit and Truth | John 4:19-26
+Do You Want to Be Healed? | John 5:1-9
+Five Loaves and Two Fish | John 6:5-14
+The Bread of Life | John 6:35-40
+Neither Do I Condemn You | John 8:2-11
+The Truth Will Set You Free | John 8:31-36
+Once I Was Blind | John 9:1-11
+The Good Shepherd | John 10:7-16
+Safe in His Hand | John 10:27-30
+The Resurrection and the Life | John 11:17-27
+Jesus Wept | John 11:28-37
+Lazarus, Come Out | John 11:38-44
+Washing Feet | John 13:1-15
+Love One Another | John 13:31-35
+Let Not Your Heart Be Troubled | John 14:1-7
+The Comforter | John 14:15-21
+My Peace I Give You | John 14:25-31
+The Vine and the Branches | John 15:1-8
+Friends of Jesus | John 15:9-17
+Take Heart | John 16:25-33
+That They May Be One | John 17:20-26
+It Is Finished | John 19:25-30
+I Have Seen the Lord | John 20:11-18
+Peace Be with You | John 20:19-23
+My Lord and My God | John 20:24-29
+Do You Love Me? | John 21:15-19
+You Will Receive Power | Acts 1:6-11
+The Spirit Comes | Acts 2:1-13
+What Shall We Do? | Acts 2:36-41
+They Devoted Themselves | Acts 2:42-47
+What I Have I Give You | Acts 3:1-10
+We Cannot Stop Speaking | Acts 4:13-20
+Stephen's Face | Acts 7:54-60
+Philip and the Traveller | Acts 8:26-38
+Saul on the Road | Acts 9:1-9
+Brother Saul | Acts 9:10-19
+God Shows No Favouritism | Acts 10:34-43
+Prayer Opens Prison Doors | Acts 12:5-11
+Lydia's Open Heart | Acts 16:11-15
+Singing at Midnight | Acts 16:25-34
+In Him We Live | Acts 17:22-31
+Finish the Race | Acts 20:22-24
+Not Ashamed of the Gospel | Romans 1:16-17
+All Have Sinned | Romans 3:21-26
+Peace with God | Romans 5:1-5
+While We Were Still Sinners | Romans 5:6-11
+No Condemnation | Romans 8:1-11
+The Spirit Helps Us Pray | Romans 8:26-30
+More Than Conquerors | Romans 8:31-39
+Beautiful Feet | Romans 10:9-15
+A Living Sacrifice | Romans 12:1-8
+Let Love Be Genuine | Romans 12:9-21
+The God of Hope | Romans 15:4-13
+The Message of the Cross | 1 Corinthians 1:18-31
+You Are God's Temple | 1 Corinthians 6:12-20
+A Way of Escape | 1 Corinthians 10:12-13
+One Body, Many Parts | 1 Corinthians 12:12-27
+Love Is Patient | 1 Corinthians 13:1-13
+Death Is Swallowed Up | 1 Corinthians 15:50-58
+The God of All Comfort | 2 Corinthians 1:3-7
+Treasure in Clay Jars | 2 Corinthians 4:7-18
+A New Creation | 2 Corinthians 5:14-21
+A Cheerful Giver | 2 Corinthians 9:6-11
+My Grace Is Sufficient | 2 Corinthians 12:7-10
+Crucified with Christ | Galatians 2:16-21
+Free Indeed | Galatians 5:1-6
+The Fruit of the Spirit | Galatians 5:16-26
+Bear One Another's Burdens | Galatians 6:1-10
+Every Spiritual Blessing | Ephesians 1:3-14
+By Grace Through Faith | Ephesians 2:1-10
+He Is Our Peace | Ephesians 2:13-22
+Rooted in Love | Ephesians 3:14-21
+Walk Worthy | Ephesians 4:1-6
+Kind and Tender-Hearted | Ephesians 4:25-32
+The Armour of God | Ephesians 6:10-18
+He Who Began a Good Work | Philippians 1:3-11
+To Live Is Christ | Philippians 1:18-26
+The Mind of Christ | Philippians 2:1-11
+Pressing On | Philippians 3:7-14
+Rejoice and Do Not Worry | Philippians 4:4-9
+Content in Every Situation | Philippians 4:10-13
+All Things Hold Together | Colossians 1:15-20
+Set Your Minds Above | Colossians 3:1-11
+Clothe Yourselves | Colossians 3:12-17
+The Lord Himself Will Come | 1 Thessalonians 4:13-18
+Pray Without Ceasing | 1 Thessalonians 5:12-24
+Godliness with Contentment | 1 Timothy 6:6-12
+A Spirit of Power | 2 Timothy 1:3-10
+All Scripture Is God-Breathed | 2 Timothy 3:14-17
+I Have Kept the Faith | 2 Timothy 4:6-8
+Living and Active | Hebrews 4:12-16
+Faith Is Being Sure | Hebrews 11:1-6
+Looking for a City | Hebrews 11:8-16
+Run with Endurance | Hebrews 12:1-3
+I Will Never Leave You | Hebrews 13:1-8
+Count It All Joy | James 1:2-8
+Doers of the Word | James 1:19-27
+Taming the Tongue | James 3:1-12
+Draw Near to God | James 4:6-10
+A Living Hope | 1 Peter 1:3-9
+Cast Your Cares | 1 Peter 5:6-11
+God Is Light | 1 John 1:5-10
+See What Love | 1 John 3:1-3
+God Is Love | 1 John 4:7-12
+Perfect Love Casts Out Fear | 1 John 4:13-21
+Able to Keep You | Jude 1:20-25
+The Promise of His Coming | Isaiah 7:10-14
+Out of Bethlehem | Micah 5:2-5
+A Shoot from Jesse | Isaiah 11:1-9
+Mary Visits Elizabeth | Luke 1:39-45
+Joseph's Dream | Matthew 1:18-21
+Emmanuel, God with Us | Matthew 1:22-25
+No Room at the Inn | Luke 2:1-7
+Glory to God in the Highest | Luke 2:8-14
+The Alpha and the Omega | Revelation 1:4-8
+I Stand at the Door | Revelation 3:14-22
+Worthy Is the Lamb | Revelation 5:6-14
+A Great Multitude | Revelation 7:9-17
+All Things New | Revelation 21:1-7
+Come, Lord Jesus | Revelation 22:12-21

@@ -1,245 +1,168 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
-import { PickerSheet, type Option } from '../components/PickerSheet';
-import { BOOKS, CHAPTERS, VERSIONS, downloadVersion, getBook, isDownloaded, parseRef } from '../lib/bible';
-import { serif, useTheme } from '../lib/theme';
+import { Link } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useAuth } from '../lib/auth';
+import { VERSIONS } from '../lib/bible';
+import { getDay, isoDate, readDays, setRead, streak } from '../lib/daily';
+import { passage, type Passage } from '../lib/sermon';
+import { serif, useTheme, type Theme } from '../lib/theme';
 
-type Pos = { ver: string; b: number; c: number };
-const START: Pos = { ver: 'kjv', b: 42, c: 3 }; // John 3
-const POS_KEY = 'mercylamp.position';
+const DAY_VERSIONS = VERSIONS.filter((v) => v.available);
 
-export default function ReadScreen() {
+export default function TodayScreen() {
   const t = useTheme();
-  const [pos, setPos] = useState<Pos>(START);
-  const [verses, setVerses] = useState<string[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [highlight, setHighlight] = useState<[number, number] | null>(null);
-  const [sheet, setSheet] = useState<'ver' | 'book' | 'ch' | null>(null);
-  const [goText, setGoText] = useState('');
-  const [goError, setGoError] = useState('');
-  const [downloaded, setDownloaded] = useState(false);
-  const [progress, setProgress] = useState<number | null>(null);
-  const scroller = useRef<ScrollViewInstance>(null);
+  const auth = useAuth();
+  const [offset, setOffset] = useState(0);
+  const [ver, setVer] = useState('kjv');
+  const [p, setP] = useState<Passage | null | undefined>(undefined);
+  const [read, setReadSet] = useState<Set<string>>(new Set());
 
-  // Restore where the reader left off.
+  const fav = auth.profile?.favourite_version;
   useEffect(() => {
-    AsyncStorage.getItem(POS_KEY)
-      .then((v) => v && setPos({ ...START, ...JSON.parse(v) }))
-      .catch(() => {});
-  }, []);
+    if (fav && DAY_VERSIONS.some((v) => v.id === fav)) setVer(fav);
+  }, [fav]);
+  useEffect(() => { readDays().then(setReadSet); }, []);
+
+  const date = useMemo(() => { const d = new Date(); d.setDate(d.getDate() + offset); return d; }, [offset]);
+  const day = getDay(date);
+  const iso = isoDate(date);
 
   useEffect(() => {
     let live = true;
-    setVerses(null);
-    setError(null);
-    AsyncStorage.setItem(POS_KEY, JSON.stringify(pos)).catch(() => {});
-    getBook(pos.ver, pos.b)
-      .then((book) => live && setVerses(book[pos.c - 1] ?? []))
-      .catch(() => live && setError('This chapter could not load. Check your connection, or download this version to read offline.'));
-    isDownloaded(pos.ver).then((d) => live && setDownloaded(d));
-    return () => {
-      live = false;
-    };
-  }, [pos]);
+    setP(undefined);
+    if (day) passage(ver, day.ref, 40).then((x) => live && setP(x)).catch(() => live && setP(null));
+    return () => { live = false; };
+  }, [day, ver]);
 
-  const version = VERSIONS.find((v) => v.id === pos.ver) ?? VERSIONS[0];
-
-  const step = useCallback(
-    (d: number) => {
-      let b = pos.b;
-      let c = pos.c + d;
-      if (c < 1) {
-        b -= 1;
-        if (b < 0) return;
-        c = CHAPTERS[b];
-      } else if (c > CHAPTERS[b]) {
-        b += 1;
-        if (b >= BOOKS.length) return;
-        c = 1;
-      }
-      setHighlight(null);
-      setPos({ ...pos, b, c });
-      scroller.current?.scrollTo({ y: 0, animated: false });
-    },
-    [pos],
-  );
-
-  const go = () => {
-    const r = parseRef(goText);
-    if (!r) {
-      setGoError('Try a reference like John 3:16 or Psalm 23');
-      return;
-    }
-    setGoError('');
-    setHighlight(r.v ? [r.v, r.c2 === r.c ? r.v2 || r.v : 999] : null);
-    setPos({ ...pos, b: r.b, c: r.c });
+  if (!day) return null;
+  const short = VERSIONS.find((v) => v.id === ver)?.short ?? 'KJV';
+  const done = read.has(iso);
+  const days = streak(read);
+  const share = () => {
+    const text = `*${day.title}*\n${day.ref}\n\n${day.question ? day.question + '\n\n' : ''}Today's reading in Mercy Lamp`;
+    Linking.openURL('https://wa.me/?text=' + encodeURIComponent(text));
   };
-
-  const download = async () => {
-    setProgress(0);
-    const ok = await downloadVersion(pos.ver, setProgress);
-    setProgress(null);
-    setDownloaded(ok && (await isDownloaded(pos.ver)));
-  };
-
-  const verOptions: Option[] = useMemo(
-    () => VERSIONS.map((v) => ({ value: v.id, label: `${v.short} · ${v.name}`, detail: v.available ? undefined : v.note, disabled: !v.available })),
-    [],
-  );
-  const bookOptions: Option[] = useMemo(() => BOOKS.map((b, i) => ({ value: String(i), label: b })), []);
-  const chOptions: Option[] = useMemo(
-    () => Array.from({ length: CHAPTERS[pos.b] }, (_, i) => ({ value: String(i + 1), label: String(i + 1) })),
-    [pos.b],
-  );
-
-  const first = pos.b === 0 && pos.c === 1;
-  const last = pos.b === BOOKS.length - 1 && pos.c === CHAPTERS[BOOKS.length - 1];
 
   return (
-    <View style={{ flex: 1, backgroundColor: t.bg }}>
-      <View style={[st.toolsWrap, { borderColor: t.line, backgroundColor: t.bg }]}>
-        <View style={st.tools}>
-        <Chip label={version.short} onPress={() => setSheet('ver')} hint="Choose version" />
-        <Chip label={BOOKS[pos.b]} onPress={() => setSheet('book')} hint="Choose book" grow />
-        <Chip label={`Ch ${pos.c}`} onPress={() => setSheet('ch')} hint="Choose chapter" />
+    <ScrollView contentContainerStyle={s.page}>
+      <View style={s.dateRow}>
+        <Pressable onPress={() => setOffset(offset - 1)} hitSlop={10} accessibilityLabel="Previous day" style={[s.round, { borderColor: t.line }]}>
+          <Ionicons name="chevron-back" size={20} color={t.ink} />
+        </Pressable>
+        <View style={{ flex: 1, alignItems: 'center' }}>
+          <Text style={{ color: t.mute, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' }}>
+            {offset === 0 ? 'Today' : offset === -1 ? 'Yesterday' : offset === 1 ? 'Tomorrow' : 'Daily reading'}
+          </Text>
+          <Text style={{ color: t.ink, fontSize: 16, fontWeight: '600' }}>
+            {date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}
+          </Text>
+        </View>
+        <Pressable onPress={() => setOffset(offset + 1)} hitSlop={10} accessibilityLabel="Next day" style={[s.round, { borderColor: t.line }]}>
+          <Ionicons name="chevron-forward" size={20} color={t.ink} />
+        </Pressable>
+      </View>
+      {offset !== 0 ? (
+        <Pressable onPress={() => setOffset(0)} style={{ alignSelf: 'center', marginTop: 6 }}>
+          <Text style={{ color: t.verseNum, fontWeight: '600' }}>Back to today</Text>
+        </Pressable>
+      ) : null}
+
+      <Text style={[s.h1, { color: t.ink }]}>{day.title}</Text>
+      <View style={s.refRow}>
+        <Text style={{ color: t.verseNum, fontWeight: '700', fontSize: 15 }}>{p ? p.label : day.ref}</Text>
+        <View style={s.verRow}>
+          {DAY_VERSIONS.map((v) => (
+            <Pressable key={v.id} onPress={() => setVer(v.id)} style={[s.verChip, { borderColor: ver === v.id ? t.brand : t.line, backgroundColor: ver === v.id ? t.brand : 'transparent' }]}>
+              <Text style={{ color: ver === v.id ? '#fff' : t.ink, fontSize: 13, fontWeight: '600' }}>{v.short}</Text>
+            </Pressable>
+          ))}
         </View>
       </View>
 
-      <ScrollView ref={scroller} contentContainerStyle={st.page}>
-        <View style={st.goRow}>
-          <TextInput
-            value={goText}
-            onChangeText={setGoText}
-            onSubmitEditing={go}
-            placeholder="Go to a verse, e.g. John 3:16"
-            placeholderTextColor={t.mute}
-            returnKeyType="go"
-            autoCorrect={false}
-            accessibilityLabel="Go to a verse"
-            style={[st.input, { color: t.ink, borderColor: t.line, backgroundColor: t.card }]}
-          />
-          <Pressable onPress={go} style={[st.btn, { backgroundColor: t.brand }]} accessibilityRole="button">
-            <Text style={st.btnText}>Go</Text>
-          </Pressable>
-        </View>
-        {goError ? <Text style={[st.small, { color: t.mute }]}>{goError}</Text> : null}
-
-        <Text style={[st.h1, { color: t.ink }]}>
-          {BOOKS[pos.b]} {pos.c}
-        </Text>
-        <Text style={[st.small, { color: t.mute, marginBottom: 12 }]}>{version.name}</Text>
-
-        {error ? (
-          <Text style={[st.body, { color: t.mute }]}>{error}</Text>
-        ) : verses === null ? (
-          <ActivityIndicator color={t.accent} style={{ marginTop: 24 }} />
-        ) : (
-          <Text style={[st.body, { color: t.ink }]} selectable>
-            {verses.map((v, i) => {
-              const n = i + 1;
-              const on = highlight && n >= highlight[0] && n <= highlight[1];
-              return (
-                <Text key={n} style={on ? { backgroundColor: 'rgba(240,180,41,0.35)' } : undefined}>
-                  <Text style={[st.num, { color: t.verseNum }]}>{` ${n} `}</Text>
-                  {v}{' '}
-                </Text>
-              );
-            })}
+      <View style={[s.passage, { backgroundColor: t.soft, borderLeftColor: t.accent }]}>
+        {p === undefined ? <Text style={{ color: t.mute }}>Loading…</Text> : null}
+        {p === null ? <Text style={{ color: t.mute }}>This passage couldn’t load. Check your connection.</Text> : null}
+        {p ? (
+          <Text style={{ color: t.ink, fontFamily: serif, fontSize: 18, lineHeight: 29 }}>
+            {p.verses.map((x) => (
+              <Text key={x.v}>
+                <Text style={{ fontSize: 11, color: t.verseNum, fontWeight: '700' }}>{x.v} </Text>
+                {x.t}{' '}
+              </Text>
+            ))}
           </Text>
-        )}
+        ) : null}
+        <Text style={{ color: t.mute, fontSize: 12, marginTop: 8 }}>{short}</Text>
+      </View>
+      <Link href={{ pathname: '/read', params: { ref: day.ref } }} asChild>
+        <Pressable style={{ alignSelf: 'flex-start', marginBottom: 8 }}>
+          <Text style={{ color: t.verseNum, fontWeight: '600' }}>Read the whole chapter →</Text>
+        </Pressable>
+      </Link>
 
-        <View style={st.nav}>
-          <Pressable disabled={first} onPress={() => step(-1)} style={[st.ghost, { borderColor: t.line, opacity: first ? 0.4 : 1 }]} accessibilityRole="button">
-            <Text style={[st.ghostText, { color: t.ink }]}>← Previous</Text>
-          </Pressable>
-          <Pressable disabled={last} onPress={() => step(1)} style={[st.ghost, { borderColor: t.line, opacity: last ? 0.4 : 1 }]} accessibilityRole="button">
-            <Text style={[st.ghostText, { color: t.ink }]}>Next →</Text>
-          </Pressable>
-        </View>
-
-        <View style={[st.panel, { borderColor: t.line, backgroundColor: t.card }]}>
-          <Text style={[st.h3, { color: t.ink }]}>Read offline</Text>
-          <Text style={[st.small, { color: t.mute }]}>
-            {downloaded
-              ? `${version.short} is saved on this device. It opens without a connection.`
-              : `Save the whole ${version.short} Bible (about 4 MB) on this device.`}
-          </Text>
-          {progress !== null ? (
-            <View style={[st.bar, { backgroundColor: t.soft }]}>
-              <View style={{ width: `${(progress / BOOKS.length) * 100}%`, height: '100%', backgroundColor: t.accent }} />
+      {day.meditation ? (
+        <>
+          <Label t={t}>Meditation</Label>
+          {day.meditation.split(/\n\s*\n/).map((x, i) => (
+            <Text key={i} style={[s.body, { color: t.ink }]}>{x.trim()}</Text>
+          ))}
+          {day.question ? (
+            <View style={[s.box, { borderColor: t.line }]}>
+              <Label t={t}>Reflect</Label>
+              <Text style={[s.body, { color: t.ink, marginBottom: 0 }]}>{day.question}</Text>
             </View>
           ) : null}
-          <Pressable
-            disabled={downloaded || progress !== null}
-            onPress={download}
-            style={[st.btn, { backgroundColor: t.brand, alignSelf: 'flex-start', marginTop: 12, opacity: downloaded ? 0.6 : 1 }]}
-            accessibilityRole="button"
-          >
-            <Text style={st.btnText}>
-              {downloaded ? `${version.short} downloaded ✓` : progress !== null ? `Downloading… ${progress} of 66 books` : `Download ${version.short}`}
-            </Text>
-          </Pressable>
-        </View>
-      </ScrollView>
+          {day.prayer ? (
+            <>
+              <Label t={t}>Pray</Label>
+              <Text style={[s.body, { color: t.ink, fontStyle: 'italic', fontFamily: serif, fontSize: 17 }]}>{day.prayer}</Text>
+            </>
+          ) : null}
+        </>
+      ) : (
+        <Text style={[s.body, { color: t.mute }]}>Read the passage slowly. What does it show you about God, and what is one thing you can do today because of it?</Text>
+      )}
 
-      <PickerSheet title="Version" visible={sheet === 'ver'} options={verOptions} selected={pos.ver} onPick={(v) => setPos({ ...pos, ver: v })} onClose={() => setSheet(null)} />
-      <PickerSheet
-        title="Book"
-        visible={sheet === 'book'}
-        options={bookOptions}
-        selected={String(pos.b)}
-        onPick={(v) => {
-          setHighlight(null);
-          setPos({ ...pos, b: Number(v), c: 1 });
-        }}
-        onClose={() => setSheet(null)}
-      />
-      <PickerSheet
-        title={`${BOOKS[pos.b]} chapter`}
-        visible={sheet === 'ch'}
-        options={chOptions}
-        selected={String(pos.c)}
-        columns={5}
-        onPick={(v) => {
-          setHighlight(null);
-          setPos({ ...pos, c: Number(v) });
-        }}
-        onClose={() => setSheet(null)}
-      />
-    </View>
+      <View style={s.acts}>
+        <Pressable
+          onPress={async () => setReadSet(await setRead(iso, !done))}
+          style={[s.btn, { backgroundColor: done ? 'transparent' : t.accent, borderColor: done ? t.line : t.accent }]}
+          accessibilityRole="button"
+        >
+          <Ionicons name={done ? 'checkmark-circle' : 'checkmark-circle-outline'} size={20} color={done ? '#1f8f4e' : t.accentInk} />
+          <Text style={{ color: done ? t.ink : t.accentInk, fontWeight: '700', fontSize: 16 }}>{done ? 'Read' : 'Mark as read'}</Text>
+        </Pressable>
+        <Pressable onPress={share} style={[s.btn, { borderColor: t.line }]} accessibilityRole="button">
+          <Ionicons name="logo-whatsapp" size={18} color="#1f8f4e" />
+          <Text style={{ color: t.ink, fontWeight: '600', fontSize: 16 }}>Share</Text>
+        </Pressable>
+      </View>
+      {days > 0 ? (
+        <Text style={{ color: t.mute, textAlign: 'center', marginTop: 10 }}>
+          {days === 1 ? '1 day in a row. Keep going!' : `${days} days in a row. Keep going!`}
+        </Text>
+      ) : null}
+    </ScrollView>
   );
 }
 
-function Chip({ label, onPress, hint, grow }: { label: string; onPress: () => void; hint: string; grow?: boolean }) {
-  const t = useTheme();
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityHint={hint} style={[st.chip, { borderColor: t.line, backgroundColor: t.card }, grow && { flex: 1 }]}>
-      <Text numberOfLines={1} style={[st.chipText, { color: t.ink }]}>
-        {label} ▾
-      </Text>
-    </Pressable>
-  );
+function Label({ t, children }: { t: Theme; children: string }) {
+  return <Text style={[s.lbl, { color: t.verseNum }]}>{children}</Text>;
 }
 
-const st = StyleSheet.create({
-  toolsWrap: { borderBottomWidth: 1 },
-  tools: { flexDirection: 'row', gap: 8, padding: 12, maxWidth: 760, width: '100%', alignSelf: 'center' },
-  chip: { borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
-  chipText: { fontSize: 16, fontWeight: '600' },
-  page: { padding: 20, paddingBottom: 60, maxWidth: 760, width: '100%', alignSelf: 'center' },
-  goRow: { flexDirection: 'row', gap: 8, marginBottom: 6 },
-  input: { flex: 1, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 12, minHeight: 44, fontSize: 16 },
-  btn: { borderRadius: 12, paddingHorizontal: 18, minHeight: 44, justifyContent: 'center' },
-  btnText: { color: '#fff', fontWeight: '700', fontSize: 16 },
-  h1: { fontFamily: serif, fontSize: 34, fontWeight: '700', marginTop: 16 },
-  h3: { fontFamily: serif, fontSize: 20, fontWeight: '700', marginBottom: 4 },
-  small: { fontSize: 14 },
-  body: { fontFamily: serif, fontSize: 19, lineHeight: 33 },
-  num: { fontSize: 12, fontWeight: '700' },
-  nav: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 28, gap: 12 },
-  ghost: { borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 18, minHeight: 44, justifyContent: 'center' },
-  ghostText: { fontSize: 16, fontWeight: '600' },
-  panel: { borderWidth: 1, borderRadius: 16, padding: 16, marginTop: 32 },
-  bar: { height: 8, borderRadius: 8, overflow: 'hidden', marginTop: 10 },
+const s = StyleSheet.create({
+  page: { padding: 20, paddingBottom: 80, maxWidth: 720, width: '100%', alignSelf: 'center' },
+  dateRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  round: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  h1: { fontFamily: serif, fontSize: 30, fontWeight: '700', marginTop: 20, marginBottom: 6 },
+  refRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10, gap: 10 },
+  verRow: { flexDirection: 'row', gap: 6 },
+  verChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+  passage: { borderLeftWidth: 3, borderRadius: 8, padding: 14, marginBottom: 10 },
+  lbl: { fontSize: 12, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginTop: 16, marginBottom: 6 },
+  body: { fontSize: 17, lineHeight: 27, marginBottom: 12 },
+  box: { borderWidth: 1, borderRadius: 12, padding: 14, marginTop: 6 },
+  acts: { flexDirection: 'row', gap: 10, marginTop: 20, flexWrap: 'wrap' },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1.5, borderRadius: 12, paddingHorizontal: 18, minHeight: 48, flexGrow: 1, justifyContent: 'center' },
 });
