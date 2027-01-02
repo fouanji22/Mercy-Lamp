@@ -29,6 +29,18 @@ Phones fetch Bible books from the website, then keep them offline. Set `BIBLE_BA
 Run `supabase/migrations/*.sql` in the Supabase SQL Editor. Public project settings live in `src/lib/config.ts`.
 Secrets (service_role key, Claude API key) never go in the app: they live in Supabase Edge Function secrets.
 
+## Online versions (YouVersion)
+
+`supabase/functions/bibles` fetches the versions on bible.com from the official [YouVersion Platform API](https://developers.youversion.com).
+The app lists whatever the app key is licensed for, so accepting a licence at platform.youversion.com adds a version with no code change.
+
+1. Register the app at platform.youversion.com and accept the licence for each version.
+2. In Supabase, save the app key as the Edge Function secret `YVP_APP_KEY`.
+3. Deploy the function (`supabase functions deploy bibles --no-verify-jwt`).
+
+These versions are read online only. They are never downloaded or sent to the sermon builder, and their copyright notice always
+shows under the text. Responses are reused only as long as YouVersion's `Cache-Control` allows. `npm run test:bibles` runs the tests.
+
 ## Status
 
 Phase 1 (foundations): reader, version switcher, verse lookup, offline download. Sign-in (phase 2) and the

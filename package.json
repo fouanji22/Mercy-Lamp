@@ -32,6 +32,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "test:bibles": "node --test supabase/functions/bibles/youversion.test.ts",
     "export:web": "expo export --platform web"
   },
   "private": true
