@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { PickerSheet, type Option } from '../components/PickerSheet';
 import { BOOKS, CHAPTERS, VERSIONS, downloadVersion, getBook, isDownloaded, parseRef } from '../lib/bible';
-import { getOnlineChapter, isOnline, onlineId, useOnlineVersions } from '../lib/onlineBible';
+import { getOnlineChapter, isOnline, reportView, useOnlineVersions } from '../lib/onlineBible';
 import { serif, useTheme } from '../lib/theme';
 
 type Verse = { n: string; t: string };
@@ -59,6 +59,7 @@ export default function ReadScreen() {
           if (!live) return;
           setVerses(ch.verses);
           setNotice(ch.copyright);
+          reportView(ch.fumsToken);
         })
         .catch((e: Error) => live && setError(e.message));
       return () => {
@@ -76,7 +77,7 @@ export default function ReadScreen() {
 
   const reading = isOnline(pos.ver);
   const version = reading
-    ? (online.find((v) => onlineId(v.id) === pos.ver) ?? { short: 'Online', name: 'Online version' })
+    ? (online.find((v) => v.id === pos.ver) ?? { short: 'Online', name: 'Online version' })
     : (VERSIONS.find((v) => v.id === pos.ver) ?? VERSIONS[0]);
 
   const step = useCallback(
@@ -122,7 +123,7 @@ export default function ReadScreen() {
     return [
       // A "needs licence" row gives way to the online version once there is one.
       ...VERSIONS.filter((v) => v.available || !shorts.has(v.short)).map((v) => ({ value: v.id, label: `${v.short} · ${v.name}`, detail: v.available ? undefined : v.note, disabled: !v.available })),
-      ...online.map((v) => ({ value: onlineId(v.id), label: `${v.short} · ${v.name}`, detail: [v.language, 'Online'].filter(Boolean).join(' · ') })),
+      ...online.map((v) => ({ value: v.id, label: `${v.short} · ${v.name}`, detail: [v.language, 'Online'].filter(Boolean).join(' · ') })),
     ];
   }, [online]);
   const bookOptions: Option[] = useMemo(() => BOOKS.map((b, i) => ({ value: String(i), label: b })), []);
@@ -199,7 +200,7 @@ export default function ReadScreen() {
         </View>
 
         {reading ? (
-          <Text style={[st.small, { color: t.mute, marginTop: 32 }]}>This version is read online from YouVersion. KJV and WEB can be saved to read offline.</Text>
+          <Text style={[st.small, { color: t.mute, marginTop: 32 }]}>This version is read online. KJV and WEB can be saved to read offline.</Text>
         ) : (
           <View style={[st.panel, { borderColor: t.line, backgroundColor: t.card }]}>
             <Text style={[st.h3, { color: t.ink }]}>Read offline</Text>

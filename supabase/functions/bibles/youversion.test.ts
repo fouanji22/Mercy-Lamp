@@ -1,6 +1,7 @@
 // Invented text in the HTML shape of YouVersion's open-source SDK. Does not contact YouVersion.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { mergeVersions } from './types.ts';
 import { createYouVersion, maxAge, toVerses } from './youversion.ts';
 
 const HTML = `<div><div class="s1">A heading</div><div class="p"><span class="yv-v" v="1"></span><span class="yv-vlbl">1</span>First &amp; <span class="wj">red words</span><span class="yv-n f"><span class="ft">A note</span></span>.
@@ -41,7 +42,7 @@ function fake(over: Record<string, unknown> = {}, status = 200) {
 
 test('lists every page of versions, English first', async () => {
   const r = await createYouVersion({ key: 'k', fetchFn: fake().fetchFn }).versions();
-  assert.deepEqual(r.value.map((v) => [v.short, v.language]), [['EN2', 'English'], ['FR1', 'French']]);
+  assert.deepEqual(mergeVersions([r.value]).map((v) => [v.short, v.language]), [['EN2', 'English'], ['FR1', 'French']]);
 });
 
 test('returns a chapter with its notice and reuses it until it expires', async () => {
