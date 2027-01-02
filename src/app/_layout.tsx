@@ -48,7 +48,7 @@ export default function Layout() {
           headerRight: wide ? () => <TopLinks /> : undefined,
         }}
       >
-        <Tabs.Screen name="index" options={{ title: 'Today', headerTitle: 'Mercy Lamp', tabBarIcon: icon('sunny-outline') }} />
+        <Tabs.Screen name="index" options={{ title: 'Today', headerTitle: 'SermonForge', tabBarIcon: icon('sunny-outline') }} />
         <Tabs.Screen name="read" options={{ title: 'Read', headerTitle: 'Bible', tabBarIcon: icon('book-outline') }} />
         <Tabs.Screen name="sermon" options={{ title: 'Sermon builder', tabBarIcon: icon('sparkles-outline') }} />
         <Tabs.Screen name="account" options={{ title: 'Account', tabBarIcon: icon('person-circle-outline') }} />

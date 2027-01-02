@@ -1,4 +1,4 @@
-// Mercy Lamp sermon builder: Supabase Edge Function "sermon".
+// SermonForge sermon builder: Supabase Edge Function "sermon".
 // The app sends a topic and options; this function checks the signed-in user, enforces a daily
 // limit, asks Claude for an outline, and returns it. Claude returns Bible REFERENCES only;
 // the app fills in public-domain verse text itself, so no copyrighted text is ever sent to the AI.

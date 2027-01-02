@@ -106,7 +106,7 @@ export function summary(s: Sermon): string {
   const L = [`*${s.title}*`, '', s.big_idea, '', 'Key passage: ' + (s.key_passage || '')];
   (s.points || []).forEach((p, i) => L.push(`${i + 1}. ${p.heading} (${p.passage})`));
   if (s.call_to_response) L.push('', s.call_to_response);
-  L.push('', 'Prepared with Mercy Lamp');
+  L.push('', 'Prepared with SermonForge');
   return L.join('\n');
 }
 export const waLink = (s: Sermon) => 'https://wa.me/?text=' + encodeURIComponent(summary(s));
@@ -157,7 +157,7 @@ export async function sermonBlocks(s: Sermon): Promise<Block[]> {
     B.push(['h', 'Small group questions']);
     s.discussion_questions.forEach((q, i) => B.push(['li', `${i + 1}. ${q}`]));
   }
-  B.push(['foot', `Scripture from the ${vn.name} (public domain). Outline drafted with AI in Mercy Lamp; review before preaching.`]);
+  B.push(['foot', `Scripture from the ${vn.name} (public domain). Outline drafted with AI in SermonForge; review before preaching.`]);
   return B;
 }
 

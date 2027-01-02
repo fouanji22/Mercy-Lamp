@@ -1,4 +1,4 @@
-# Mercy Lamp website (Apache / Hostinger): send unknown paths to the app so links like /account work.
+# SermonForge website (Apache / Hostinger): send unknown paths to the app so links like /account work.
 Options -MultiViews
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f

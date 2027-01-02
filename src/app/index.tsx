@@ -40,7 +40,7 @@ export default function TodayScreen() {
   const done = read.has(iso);
   const days = streak(read);
   const share = () => {
-    const text = `*${day.title}*\n${day.ref}\n\n${day.question ? day.question + '\n\n' : ''}Today's reading in Mercy Lamp`;
+    const text = `*${day.title}*\n${day.ref}\n\n${day.question ? day.question + '\n\n' : ''}Today's reading in SermonForge`;
     Linking.openURL('https://wa.me/?text=' + encodeURIComponent(text));
   };
 

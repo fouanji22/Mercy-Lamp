@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Mercy Lamp",
-    "slug": "mercy-lamp",
+    "name": "SermonForge",
+    "slug": "sermonforge",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "org.kongleministries.mercylamp"
+      "bundleIdentifier": "org.kongleministries.sermonforge"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "org.kongleministries.mercylamp"
+      "package": "org.kongleministries.sermonforge"
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -30,6 +30,6 @@
       "expo-web-browser",
       "expo-sharing"
     ],
-    "scheme": "mercylamp"
+    "scheme": "sermonforge"
   }
 }

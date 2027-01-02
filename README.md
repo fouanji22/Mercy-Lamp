@@ -1,4 +1,4 @@
-# Mercy Lamp
+# SermonForge
 
 Bible reader and AI sermon builder for iPhone, Android and the web, published by Kongle Ministries.
 One Expo (React Native) codebase. See the build plan doc for phases, costs and decisions.
@@ -22,7 +22,7 @@ npm run export:web      # static website in dist/
 ## Bible text on phones
 
 Phones fetch Bible books from the website, then keep them offline. Set `BIBLE_BASE_URL` in
-`src/lib/config.ts` (or `EXPO_PUBLIC_BIBLE_BASE_URL`) to the live website address (for example `https://mercylamp.org`) before building for the stores.
+`src/lib/config.ts` (or `EXPO_PUBLIC_BIBLE_BASE_URL`) to the live website address (for example `https://sermonforge.kongletech.com`) before building for the stores.
 
 ## Accounts (Supabase)
 

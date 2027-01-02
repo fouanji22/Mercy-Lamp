@@ -1,4 +1,4 @@
--- Mercy Lamp: accounts, saved sermons, highlights and notes.
+-- SermonForge: accounts, saved sermons, highlights and notes.
 -- Run once in the Supabase dashboard: SQL Editor > New query > paste > Run.
 -- Row Level Security makes every row private to the person who owns it.
 
