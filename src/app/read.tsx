@@ -228,7 +228,7 @@ export default function ReadScreen() {
         )}
       </ScrollView>
 
-      <PickerSheet title="Version" visible={sheet === 'ver'} options={verOptions} selected={pos.ver} onPick={(v) => setPos({ ...pos, ver: v })} onClose={() => setSheet(null)} />
+      <PickerSheet title="Version" search="Search versions, e.g. NKJV or King James" visible={sheet === 'ver'} options={verOptions} selected={pos.ver} onPick={(v) => setPos({ ...pos, ver: v })} onClose={() => setSheet(null)} />
       <PickerSheet
         title="Book"
         visible={sheet === 'book'}

@@ -33,6 +33,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "test:bibles": "node --test supabase/functions/bibles/*.test.ts",
+    "test:search": "node --test tests/filterOptions.test.ts",
     "export:web": "expo export --platform web"
   },
   "private": true
