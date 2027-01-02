@@ -70,7 +70,7 @@ export default function SermonScreen() {
         <View style={[s.card, { borderColor: t.line, backgroundColor: t.soft }]}>
           <Text style={[s.p, { color: t.ink }]}>Sign in to build and save sermons.</Text>
           <Link href="/account" asChild>
-            <Pressable style={[s.btn, { backgroundColor: t.accent }]} accessibilityRole="button">
+            <Pressable style={StyleSheet.flatten([s.btn, { backgroundColor: t.accent }])} accessibilityRole="button">
               <Text style={[s.btnText, { color: t.accentInk }]}>Sign in or create an account</Text>
             </Pressable>
           </Link>
